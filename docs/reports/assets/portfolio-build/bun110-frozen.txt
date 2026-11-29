@@ -1,0 +1,5 @@
+Resolving dependencies
+Resolved, downloaded and extracted [21]
+Saved lockfile
+bun install v1.1.0 (5903a614)
+error: lockfile had changes, but lockfile is frozen
