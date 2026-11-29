@@ -1,0 +1,26 @@
+(node:74716) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Vercel CLI 48.4.1
+WARN! Build not running on Vercel. System environment variables will not be available.
+Warning: Bun is used as a package manager at build time only, not at runtime with Functions
+WARNING: You should not upload the `.next` directory.
+$ next build
+ ⚠ Compiled with warnings in 8.8s
+
+../../node_modules/.bun/@ai-sdk+provider-utils@3.0.46+27912429049419a2/node_modules/@ai-sdk/provider-utils/dist/index.mjs
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+../../node_modules/.bun/@ai-sdk+provider-utils@3.0.46+27912429049419a2/node_modules/@ai-sdk/provider-utils/dist/index.mjs
+../../node_modules/.bun/ai@5.0.292+27912429049419a2/node_modules/ai/dist/index.mjs
+./src/app/api/chat/route.ts
+
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+ ⚠ Using edge runtime on a page currently disables static generation for that page
+⚠️  Google Calendar not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+⚠️  Google Calendar not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+(node:75098) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+⚠️  Google Calendar not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+Build Completed in .vercel/output [28s]

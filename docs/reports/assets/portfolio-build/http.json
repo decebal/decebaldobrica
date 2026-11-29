@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/blog/2026-11-23-rust-ai-weekly-21",
+    "status": 200,
+    "bytes": 133889,
+    "ok": true
+  },
+  {
+    "path": "/images/blog/2026-11-23-rust-ai-weekly-21-3d-hero.png",
+    "status": 200,
+    "bytes": 2153124,
+    "ok": true
+  },
+  {
+    "path": "/images/radar/2026-11-23-radar.png",
+    "status": 200,
+    "bytes": 582066,
+    "ok": true
+  },
+  {
+    "path": "/rss.xml",
+    "status": 200,
+    "bytes": 56863,
+    "ok": true
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "bytes": 7382,
+    "ok": true
+  }
+]
