@@ -1,0 +1,32 @@
+[
+  {
+    "crate": "roto",
+    "version": "0.14.0",
+    "published": "2026-11-23T15:37:28Z",
+    "rust": "1.96",
+    "yanked": false,
+    "expected": "db755cd7f03eb107110a7a591aaffbac8a24ca99f1489d54ca6f24dcfd6aad76",
+    "archiveSha256": "db755cd7f03eb107110a7a591aaffbac8a24ca99f1489d54ca6f24dcfd6aad76",
+    "checksumMatches": true
+  },
+  {
+    "crate": "i_overlay",
+    "version": "9.2.1",
+    "published": "2026-11-27T13:51:52Z",
+    "rust": "1.88",
+    "yanked": false,
+    "expected": "c72f9301c5ab9d2c207a4bdfefbc0b22b7a9750816e49585d4e44904b76390c9",
+    "archiveSha256": "c72f9301c5ab9d2c207a4bdfefbc0b22b7a9750816e49585d4e44904b76390c9",
+    "checksumMatches": true
+  },
+  {
+    "crate": "ntpd",
+    "version": "1.9.0",
+    "published": "2026-06-12T12:57:14Z",
+    "rust": "1.88",
+    "yanked": false,
+    "expected": "b5233a11f5580f01aaf55d344a6eb4e421bba894d1b76b8ea24bec8935f571c0",
+    "archiveSha256": "b5233a11f5580f01aaf55d344a6eb4e421bba894d1b76b8ea24bec8935f571c0",
+    "checksumMatches": true
+  }
+]
