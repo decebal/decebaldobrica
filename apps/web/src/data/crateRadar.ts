@@ -32,10 +32,10 @@ export interface RadarTool {
   note?: string
 }
 
-export const RADAR_GENERATED_AT = '2026-11-23'
+export const RADAR_GENERATED_AT = '2026-11-30'
 
 /** Issue number shown in the generated radar image subtitle. Bump per issue. */
-export const RADAR_ISSUE = 21
+export const RADAR_ISSUE = 22
 
 export const RADAR_QUADRANTS: { key: RadarQuadrant; label: string }[] = [
   { key: 'agentic', label: 'Agentic & LLM' },
@@ -766,5 +766,44 @@ export const crateRadarTools: RadarTool[] = [
     "mentions": "Rust & AI Weekly #21 (2026-11-23)",
     "returning": false,
     "note": "Assess read-only IR traversal and unfamiliar-node validation. Generated layouts checked from compiled library per project documentation; acceptance checks proposed, not run. Apache-2.0 root licence checked."
+  },
+  {
+    name: 'Roto',
+    url: 'https://codeberg.org/NLnetLabs/roto',
+    category: 'dev/embedded-language',
+    quadrant: 'dev',
+    ring: 'Trial',
+    maintenance: 'NLnet Labs; November 23 release with credited contributors',
+    latest: '0.14.0 (2026-11-23); Rust 1.96',
+    adopters: 'Project identifies Rotonda; no independent deployment survey',
+    mentions: 'Rust & AI Weekly #22 (2026-11-30)',
+    returning: false,
+    note: 'Trial a narrow host interface; List contains/index by-value migration; untrusted scripts require process isolation and limits.',
+  },
+  {
+    name: 'iOverlay',
+    url: 'https://github.com/iShape-Rust/iOverlay',
+    category: 'data/geometry',
+    quadrant: 'data',
+    ring: 'Trial',
+    maintenance: 'Release-specific changelog and published test corpus inspected',
+    latest: '9.2.1 (2026-11-27); Rust 1.88',
+    adopters: 'Maintainer identifies geo as consumer',
+    mentions: 'Rust & AI Weekly #22 (2026-11-30)',
+    returning: false,
+    note: 'Test touching holes, thin geometry, scale and coordinate bounds; no performance comparison reproduced.',
+  },
+  {
+    name: 'ntpd-rs / Statime',
+    url: 'https://github.com/trifectatechfoundation/statime',
+    category: 'dev/time-synchronisation',
+    quadrant: 'dev',
+    ring: 'Assess',
+    maintenance: 'Trifecta Tech published November 17 migration outline',
+    latest: 'ntpd 1.9.0 stable; 2.0.0-alpha.20261113 prerelease; Statime 2.0 plan',
+    adopters: 'Lets Encrypt 2024 deployment of ntpd-rs; not validation of planned 2.0',
+    mentions: 'Rust & AI Weekly #22 (2026-11-30)',
+    returning: false,
+    note: 'Assess migration of binaries, systemd units and metrics; December 2.0 announcement is a plan, not a shipped stable claim.',
   },
 ]

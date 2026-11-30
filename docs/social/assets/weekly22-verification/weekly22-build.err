@@ -1,0 +1,19 @@
+$ next build
+ ⚠ Compiled with warnings in 16.4s
+
+../../node_modules/.bun/@ai-sdk+provider-utils@3.0.46+27912429049419a2/node_modules/@ai-sdk/provider-utils/dist/index.mjs
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+../../node_modules/.bun/@ai-sdk+provider-utils@3.0.46+27912429049419a2/node_modules/@ai-sdk/provider-utils/dist/index.mjs
+../../node_modules/.bun/ai@5.0.292+27912429049419a2/node_modules/ai/dist/index.mjs
+./src/app/api/chat/route.ts
+
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+ ⚠ Using edge runtime on a page currently disables static generation for that page
+⚠️  Google Calendar not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+⚠️  Google Calendar not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+(node:9088) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+⚠️  Google Calendar not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET

@@ -1,0 +1,10 @@
+{
+  "words": 2336,
+  "paragraphs": 33,
+  "maxParagraphWords": 61,
+  "paragraphsOver100": [],
+  "images": 2,
+  "headings": 9,
+  "renderer": "ReactMarkdown + remarkGfm + rehypeRaw + rehypeHighlight; production build checked separately",
+  "bodySha256": "038d598b03372bb04fb9d69f63caa60414a9e62721b8d48b57d495edbe356c85"
+}

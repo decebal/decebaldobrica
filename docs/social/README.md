@@ -8,6 +8,13 @@
 - [Newsletter framework reference snapshot](newsletter-frameworks.md)
 - [Report-informed writing reference snapshot](weekly-content-learning.md)
 
+## Rust & AI Weekly #22
+
+- [Article](../../apps/web/content/blog/2026-11-30-rust-ai-weekly-22.mdx) and [launch pack / verification ledger](rust-ai-weekly-22-launch-notes.md)
+- [Saved Substack draft](https://ddonprogramming.substack.com/publish/post/227150726), [email HTML](rust-ai-weekly-22-substack.html), [uploaded-image mirror](rust-ai-weekly-22-substack-uploaded.html) and [readability preview](rust-ai-weekly-22-readability.html)
+- [Unpublished syndication](rust-ai-weekly-22-syndication.md), [LinkedIn](rust-ai-weekly-22-linkedin.md), [connected X thread](rust-ai-weekly-22-x.md)
+- [Artwork and prompt](rust-ai-weekly-22-artwork.md), [rendered evidence and limits](rust-ai-weekly-22-evidence.html)
+
 ## Rust & AI Weekly #21
 
 - [Review evidence and preview captures](rust-ai-weekly-21-evidence.html)
