@@ -97,3 +97,5 @@
 
 Review the Substack draft before sending it, then use the launch pack's X,
 LinkedIn, syndication and community copy in the documented order.
+
+- [Rust & AI Weekly #24 review pack](rust-ai-weekly-24-launch-notes.md) — December 14; unpublished, Substack login needed.

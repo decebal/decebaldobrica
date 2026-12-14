@@ -1,0 +1,14 @@
+{
+  "result": "passed",
+  "next": "15.5.29",
+  "staticPages": 251,
+  "buildId": "22Wv18F5Qj1-6I1AwRfPW",
+  "typescriptAndLint": "skipped by existing Next configuration",
+  "warnings": [
+    "AI SDK dynamic dependency",
+    "bigint native fallback",
+    "edge static-generation limitation",
+    "Calendar configuration absent",
+    "Node localStorage"
+  ]
+}

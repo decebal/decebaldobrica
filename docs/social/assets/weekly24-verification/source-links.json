@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+    "status": 200,
+    "destination": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/"
+  },
+  {
+    "url": "https://decebaldobrica.com/radar",
+    "status": 200,
+    "destination": "https://decebaldobrica.com/radar"
+  },
+  {
+    "url": "https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/",
+    "status": 200,
+    "destination": "https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/"
+  },
+  {
+    "url": "https://docs.rs/crate/cargo-tarpaulin/0.38.1/source/CHANGELOG.md",
+    "status": 200,
+    "destination": "https://docs.rs/crate/cargo-tarpaulin/0.38.1/source/CHANGELOG.md"
+  },
+  {
+    "url": "https://docs.rs/crate/process-wrap/11.1.0/source/README.md",
+    "status": 200,
+    "destination": "https://docs.rs/crate/process-wrap/11.1.0/source/README.md"
+  },
+  {
+    "url": "https://docs.rs/crate/tikv-jemallocator/0.8.0/source/README.md",
+    "status": 200,
+    "destination": "https://docs.rs/crate/tikv-jemallocator/0.8.0/source/README.md"
+  },
+  {
+    "url": "https://github.com/donmiro/rateguard",
+    "status": 200,
+    "destination": "https://github.com/donmiro/rateguard"
+  },
+  {
+    "url": "https://golangweekly.com/issues/628",
+    "status": 200,
+    "destination": "https://golangweekly.com/issues/628"
+  },
+  {
+    "url": "https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/",
+    "status": 200,
+    "destination": "https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/"
+  },
+  {
+    "url": "https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/",
+    "status": 200,
+    "destination": "https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/"
+  },
+  {
+    "url": "https://weeklyrust.substack.com/p/rust-meet-laravel",
+    "status": 200,
+    "destination": "https://weeklyrust.substack.com/p/rust-meet-laravel"
+  },
+  {
+    "url": "https://www.anthropic.com/research/finding-logic-bugs",
+    "status": 200,
+    "destination": "https://www.anthropic.com/research/finding-logic-bugs"
+  },
+  {
+    "url": "https://www.honeycomb.io/blog/incident-report-ingestion-outage",
+    "status": 200,
+    "destination": "https://www.honeycomb.io/blog/incident-report-ingestion-outage"
+  },
+  {
+    "url": "https://xd009642.github.io/2026/12/07/fork-off-fixing-an-old-tarpaulin-bug/",
+    "status": 200,
+    "destination": "https://xd009642.github.io/2026/12/07/fork-off-fixing-an-old-tarpaulin-bug/"
+  }
+]

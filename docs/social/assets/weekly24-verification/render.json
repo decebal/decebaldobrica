@@ -1,0 +1,25 @@
+{
+  "markdownPipeline": "ReactMarkdown + remark-gfm + rehype-raw + rehype-highlight",
+  "emailLocalPreview": {
+    "desktop": true,
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390,
+      "imagesLoaded": 2,
+      "headings": 6
+    },
+    "deliveredMailbox": false
+  },
+  "substack": "signed out; inventory and saved preview unverified",
+  "fullBuild": "passed: 251 pages",
+  "productionRoute": {
+    "url": "http://localhost:4127/blog/2026-12-14-rust-ai-weekly-24",
+    "titleAndDateCorrect": true,
+    "editorialImagesLoaded": 2,
+    "articleParagraphs": 34,
+    "sharedSignupLinks": 0,
+    "desktopInspected": true,
+    "mobile": "unverified: browser viewport control did not affect this tab; final tab-specific attempt expired",
+    "authorAvatar": "failed to load; unrelated existing asset"
+  }
+}

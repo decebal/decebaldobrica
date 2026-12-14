@@ -32,10 +32,10 @@ export interface RadarTool {
   note?: string
 }
 
-export const RADAR_GENERATED_AT = '2026-11-30'
+export const RADAR_GENERATED_AT = '2026-12-14'
 
 /** Issue number shown in the generated radar image subtitle. Bump per issue. */
-export const RADAR_ISSUE = 22
+export const RADAR_ISSUE = 24
 
 export const RADAR_QUADRANTS: { key: RadarQuadrant; label: string }[] = [
   { key: 'agentic', label: 'Agentic & LLM' },
@@ -47,6 +47,58 @@ export const RADAR_QUADRANTS: { key: RadarQuadrant; label: string }[] = [
 export const RADAR_RINGS: RadarRing[] = ['Adopt', 'Trial', 'Assess', 'Hold']
 
 export const crateRadarTools: RadarTool[] = [
+{
+  "name": "rateguard",
+  "url": "https://github.com/donmiro/rateguard",
+  "category": "infra/rate-limits",
+  "quadrant": "dev",
+  "ring": "Assess",
+  "maintenance": "Published package and project documentation reviewed December 14, 2026; no independent production adoption verified",
+  "latest": "0.9.0 (2026-12-04)",
+  "adopters": "TWiR 681 selection; independent production usage unverified",
+  "mentions": "Rust & AI Weekly #24 (2026-12-14)",
+  "returning": false,
+  "note": "Approximate fleet admission, not exact prepaid accounting. Signed gossip is not encryption. Rust 1.88. MIT OR Apache-2.0. Partition/overshoot trial proposed, not run."
+},
+{
+  "name": "cargo-tarpaulin",
+  "url": "https://github.com/xd009642/tarpaulin",
+  "category": "dev-tools/runtime",
+  "quadrant": "dev",
+  "ring": "Trial",
+  "maintenance": "Published package and project documentation reviewed December 14, 2026; no independent production adoption verified",
+  "latest": "0.38.1 (2026-12-07)",
+  "adopters": "Source-review evaluation; no new adopter-count claim",
+  "mentions": "Rust & AI Weekly #24 (2026-12-14)",
+  "returning": false,
+  "note": "0.38.1 reverts Rust 1.100.x-only build regression. Fork SIGILL fix is historical, not newly shipped this week. No declared rust-version. MIT OR Apache-2.0. Engine-specific fixture proposed."
+},
+{
+  "name": "tikv-jemallocator",
+  "url": "https://github.com/tikv/jemallocator",
+  "category": "dev-tools/runtime",
+  "quadrant": "dev",
+  "ring": "Trial",
+  "maintenance": "Published package and project documentation reviewed December 14, 2026; no independent production adoption verified",
+  "latest": "0.8.0 (2026-12-06)",
+  "adopters": "Source-review evaluation; no new adopter-count claim",
+  "mentions": "Rust & AI Weekly #24 (2026-12-14)",
+  "returning": false,
+  "note": "Carry-over December 6 release. Profile before replacing allocator; cross-thread workload case not a benchmark of wrapper 0.8.0. alloc_trait documented Rust 1.100+. Wrapper MIT/Apache-2.0; native dependency terms separate."
+},
+{
+  "name": "process-wrap",
+  "url": "https://github.com/watchexec/process-wrap",
+  "category": "dev-tools/runtime",
+  "quadrant": "dev",
+  "ring": "Trial",
+  "maintenance": "Published package and project documentation reviewed December 14, 2026; no independent production adoption verified",
+  "latest": "11.1.0 (2026-12-09)",
+  "adopters": "Source-review evaluation; no new adopter-count claim",
+  "mentions": "Rust & AI Weekly #24 (2026-12-14)",
+  "returning": false,
+  "note": "11.1.0 suspended-child resume work; platform wrappers require caller policy. Rust 1.88.0; MSRV may rise without major release. Apache-2.0 OR MIT. Descendant-exit integration tests proposed, not run."
+},
   {
     "name": "rustup",
     "url": "https://github.com/rust-lang/rustup",
