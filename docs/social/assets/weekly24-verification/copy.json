@@ -1,0 +1,9 @@
+{
+  "wordCount": 1968,
+  "paragraphsOver100Words": [],
+  "linkedinCharacters": 1008,
+  "noAiSlop": "Manual structural and editing evaluation passed; source-specific qualifications retained.",
+  "whatChanged": "Separated historical Tarpaulin fix from December patch; replaced universal allocator advice with a workload trial; distinguished process mechanisms from application lifetime policy.",
+  "longestProseParagraph": 61,
+  "method": "Prose paragraphs exclude frontmatter, headings, image/caption blocks and parallel signal lists."
+}

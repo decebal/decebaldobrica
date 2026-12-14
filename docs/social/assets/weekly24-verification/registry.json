@@ -1,0 +1,50 @@
+[
+  {
+    "crate": "rateguard",
+    "version": "0.9.0",
+    "publishedAt": "2026-12-04T08:19:50.403841Z",
+    "checksum": "3b87337fb60bc794780f6b2dea456c7416c8596c20434249315aad140030b755",
+    "archiveChecksumVerified": true,
+    "licence": "MIT OR Apache-2.0",
+    "rustVersion": "1.88",
+    "repository": "https://github.com/donmiro/rateguard",
+    "licenceFileRead": "LICENSE-MIT",
+    "readmeAndManifestRead": true
+  },
+  {
+    "crate": "cargo-tarpaulin",
+    "version": "0.38.1",
+    "publishedAt": "2026-12-07T12:48:59.049441Z",
+    "checksum": "70f45d6d16188c25e76d169dc952247a9232540e2abe043ba5912117db16032f",
+    "archiveChecksumVerified": true,
+    "licence": "MIT OR Apache-2.0",
+    "rustVersion": null,
+    "repository": "https://github.com/xd009642/tarpaulin",
+    "licenceFileRead": "LICENSE-MIT",
+    "readmeAndManifestRead": true
+  },
+  {
+    "crate": "tikv-jemallocator",
+    "version": "0.8.0",
+    "publishedAt": "2026-12-06T18:15:55.961988Z",
+    "checksum": "380809168633d1a59f03cb1f0a11bffc0223cfb5ae827cb8f0e8379a62238bb0",
+    "archiveChecksumVerified": true,
+    "licence": "MIT/Apache-2.0",
+    "rustVersion": null,
+    "repository": "https://github.com/tikv/jemallocator",
+    "licenceFileRead": "LICENSE-MIT",
+    "readmeAndManifestRead": true
+  },
+  {
+    "crate": "process-wrap",
+    "version": "11.1.0",
+    "publishedAt": "2026-12-09T05:26:27.00987Z",
+    "checksum": "4a09c5e166b18572c1a5a18ba88b6626bb6c869fb63f1f20da7246b173e9e140",
+    "archiveChecksumVerified": true,
+    "licence": "Apache-2.0 OR MIT",
+    "rustVersion": "1.88.0",
+    "repository": "https://github.com/watchexec/process-wrap",
+    "licenceFileRead": "LICENSE-MIT",
+    "readmeAndManifestRead": true
+  }
+]

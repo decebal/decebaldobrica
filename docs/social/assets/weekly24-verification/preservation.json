@@ -1,0 +1,6 @@
+{
+  "base": "origin/main 8d7f394",
+  "newEntries": 4,
+  "oldArraySuffixPreserved": true,
+  "issue23UnmergedWork": "Preserved in separate worktree; not overwritten or silently merged."
+}
