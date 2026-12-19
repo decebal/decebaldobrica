@@ -1,63 +1,82 @@
 ---
-title: "The coding skill I’m keeping is knowing when the test is wrong"
-description: "A hotel booking, a lost reply and a passing test. Why I still read the code Claude Code and Codex write, and how I practise reviewing it."
+title: "What I still want to be good at after a year with Claude Code and Codex"
+description: "Two Rust tools, two unreadable directories and opposite decisions. What I still practise when I plan and review work with Claude Code and Codex."
 date: '2026-12-19T22:56:00.000Z'
+updated: '2026-12-19T23:52:00.000Z'
 author: Decebal D.
-tags: [ai-agents, engineering, testing, code-review]
+tags: [ai-agents, rust, claude-code, codex, engineering]
 slug: 2026-12-19-why-i-still-read-ai-generated-code
-coverImage: /images/room-407.jpg
+coverImage: /images/agent-directory.jpg
 ---
 
-I’m quite happy to look up the syntax for a Rust trait bound. I’m less comfortable with the idea that I could read a test called `retries_booking_after_timeout`, see it pass and think we’d covered the case.
+In September I changed one of my Rust tools so that if it couldn’t read a directory, it would leave somebody’s work alone.
 
-Which side of the database commit did the timeout happen on?
+This week I changed another one because it kept doing exactly that.
 
-That’s where I ended up after reading Flavio Copes’ [AI is eroding my coding skills, and I don’t care](https://flaviocopes.com/ai-eroding-coding-skills/). Flavio’s JavaScript has got rusty. In return he’s shipping desktop apps in languages he couldn’t write by hand. I’d take that trade.
+I’ve been thinking about those two changes since reading Flavio Copes’ [AI is eroding my coding skills, and I don’t care](https://flaviocopes.com/ai-eroding-coding-skills/). Flavio has been shipping Mac and Windows apps in languages he couldn’t sit down and write by hand. He’s happy with the exchange. I can understand why.
 
-The part I kept coming back to was that he doesn’t read the code. He still debugs. He gives the agent a way to reproduce the problem, right down to a virtual machine where it can operate the app itself. I like that approach a lot.
+What interested me most was the trouble he went to so an agent could debug a Mac app. He gave it a virtual machine where it could launch the app, click around and take screenshots. He says he doesn’t read the code. He’s still very much involved in deciding how the agent gets to see what went wrong.
 
-I still want to read the few lines that decide what counts as a successful reproduction.
+That part sounds familiar.
 
-## Two keys for room 407
+I use Claude Code and Codex from the moment a task arrives. By the time there’s a diff for me to read, I’ve already had plenty of opportunities to get the engineering wrong.
 
-![Two silver hotel keys in separate ivory sleeves, both marked 407.](/images/room-407.jpg)
+![A mechanical wolf guards a locked silver folder beside a calliper measuring a stack of disk platters.](/images/agent-directory.jpg)
 
-Imagine you run a small hotel. A guest books room 407 for Friday. The site spins for a bit, then shows a confirmation. As far as the guest is concerned, the booking worked.
+## The test had to leave something out
 
-Here’s a perfectly reasonable test for the retry code. Make the first call to the reservation service time out. Have the second return a booking reference. Check that the guest sees that reference and the service received two calls.
+I built [proc-gc](https://github.com/decebal/proc-gc) to deal with processes that keep burning CPU after the session that started them has gone away. One of the things I wanted to avoid was killing a build that a coding agent was still running in the background.
 
-I’d keep that test. It tells me the client retries.
+You can look at the working directories of the process and the live agent sessions to help work out who owns what.
 
-Now put the failure a little later. The reservation service saves the booking. On the way back to the browser, the connection drops. The client waits, gives up and sends the request again.
+The first version already dealt with a directory it couldn’t read. If it couldn’t see the working directory of the process it was considering stopping, it left it alone.
 
-If the service accepts both requests as new bookings, reception has two reservations. If it enforces availability, the guest might get “room unavailable” instead. They’re the person who took the last room.
+Shorten that to “we handle unreadable directories” in a PR description and I’d probably ask which directory.
 
-That second outcome is my favourite version of this exercise. You can show me a database with exactly one reservation and still have a guest who thinks they need to book somewhere else.
+If the process directory was readable but the **agent’s** directory wasn’t, the agent got skipped. Go through the remaining sessions, find no match and you could end up deciding the process had no owner. You’d just left its possible owner out of the search.
 
-## Where I start reading
+My favourite part of [the September fix](https://github.com/decebal/proc-gc/commit/abf00f1c3ee692ed6f90ca586d5338da34a67ab5) is the test. There’s a live Claude process and a busy process called `spinner`. The test gives the spinner a working directory. It deliberately doesn’t give Claude one.
 
-With Claude Code or Codex, I can ask for a plan, an implementation, tests and a review. If I describe the problem as “retry when the service times out”, every one of those steps can agree with me. I’ve already made the mistake in the first sentence.
+The expected answer is `Unknown`. Leave the process running.
 
-I’d start the next review by finding where the booking request gets its identity. Suppose the service uses a key to recognise a repeated request. Does the client generate that key when the guest presses Book, or inside the function that runs on every attempt?
+There’s a cost to that decision. One session you can’t inspect can keep a lot of unrelated processes alive. I’m prepared to pay that in a tool whose next action could be to stop someone’s work.
 
-Move the same line of code across that boundary and you can change what reception sees on Friday. The test with the mocked timeout stays green either way.
+## The other tool could have waited forever
 
-Then I’d follow the key into storage. Can the service commit the booking and crash before it records which request created it? If so, reusing the key on the client only solves half the problem.
+This week I was working on [target-gc](https://github.com/decebal/target-gc), which cleans up build artefacts. On my Mac, deleting files inside a sparse disk image can free space inside the image without giving that space back to the drive it sits on. Compacting the image can return some of it.
 
-For this example I’d store the request key with the reservation, enforce uniqueness within the customer’s account and return the original reference when the same request comes back. I’d also check what happens if someone reuses the key with different dates. Silently returning Friday’s confirmation for a Saturday booking would be a fairly poor fix.
+The scheduled job kept reporting that it couldn’t size the bundle. It would defer the decision and come back an hour later with exactly the same permissions.
 
-## How I’d practise this with a team
+That last detail matters. What did I expect to be different in an hour?
 
-Give a colleague the passing test and the change. Let them use whichever coding agent they normally use. Before running anything, ask them to write down what the guest will see and what reception will find if the first response disappears after the commit.
+A probe running under the same `launchd` settings narrowed it down. macOS refused `du` access to the bundle on the removable drive. I could still read the space used on the mounted volume with `df`. The disk image operations worked too.
 
-Then run it. Let the real test database commit, drop the reply and retry. Compare the reference on screen with the one saved on the first attempt. Now change the code to generate a fresh key on each attempt and see whether the test catches it.
+So there was a different question the job could answer. How far has usage fallen since the highest point we’ve seen on this volume?
 
-I’d be interested in the person who initially got it wrong and then knew exactly which observation changed their mind. That’s useful information in a review. A polished explanation written after seeing the result is much harder to learn from.
+[The test in the December change](https://github.com/decebal/target-gc/commit/952023c99c22c692a73dbea942b0db25614b0a7a) uses a peak of 52 GiB and current usage of 22 GiB. That gives the job a 30 GiB estimate to use when it can’t size the bundle. Those are test inputs. I haven’t just saved 30 GiB on my laptop.
 
-I keep the small units of work in the repository with Chronis. For this change I’d put the failure point and the expected result in the task before handing it to an agent. In the pull request I’d want the guest’s confirmation alongside the matching test database record, with synthetic guest data. The next person can run the same experiment without digging through my chat history.
+If a build writes and deletes files between observations, the peak misses them. I can live with finding out later that compaction was worthwhile. The verification I wanted first was much smaller. Under the same scheduler that had been deferring every time, the job recorded a peak and reported that compaction wasn’t due.
 
-Flavio [revisited the question for beginners](https://flaviocopes.com/ai-eroding-skills-beginners/). He makes a fair point about the years of practice behind his ability to skip steps today. My concern extends to those of us who’ve already had that practice.
+“Not due” and “couldn’t tell” look identical if all you’re watching is whether the disk got compacted.
 
-If the agent writes the change, picks the failure to simulate and explains why the test passed, when did I last have to predict what the system would do?
+## What I put in the repository
 
-That’s the bit I want to keep doing. I can always look up the trait bound.
+In June I [wrote about the tools around Claude Code](https://decebaldobrica.com/blog/2026-06-17-past-the-loop-claude-code-tooling-stack). I still use Chronis to keep the work in the repository. I’ve used it across model changes all year. What I care about increasingly is the sentence I leave there for the next agent.
+
+Take the first change. I could put “handle permission errors” in a task and get a plan, an implementation and a very thorough review of the wrong half of the comparison.
+
+When I plan a feature with an agent, I start by working out what the person using it should be able to do. Then we break the plan down into small pieces. For this one, I’d give the agent a very particular job.
+
+> A live agent might own this process. Hide the agent’s working directory, leave the process directory readable and show me what the cleanup tool decides.
+
+That’s small enough for an agent to work on. It’s also specific enough for me to say when it’s done.
+
+There’s a reason I keep a separate memory of the decisions behind those tasks. I’ve debugged a parked run taking up a concurrency slot four times. Once it was the way we interpreted a lease. Another time approving the work started a second run. A record saying “fixed the lease” would have been very little use to me when I was looking at the approval button.
+
+That experience changed how I write down decisions. I keep the incident with the rule. When I see something worth repeating, I turn the investigation into a skill. Where the answer comes down to arithmetic, I want the skill to call a Rust tool. I don’t need a fresh interpretation of subtraction every time a job runs.
+
+I still read code. In these two changes I’m particularly interested in what happens when a value is missing. In one place I want to know who disappeared from a list. In the other I want to know what we can still measure.
+
+I don’t know how much Rust I’d write from memory today compared with January. I haven’t tested it.
+
+I do know which part of this week’s work I’d hate to get rusty at. It’s looking at a perfectly reasonable “try again in an hour” and asking what, exactly, is going to change in an hour.
