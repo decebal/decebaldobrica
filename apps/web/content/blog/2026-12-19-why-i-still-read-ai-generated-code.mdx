@@ -1,0 +1,63 @@
+---
+title: "The coding skill I’m keeping is knowing when the test is wrong"
+description: "A hotel booking, a lost reply and a passing test. Why I still read the code Claude Code and Codex write, and how I practise reviewing it."
+date: '2026-12-19T22:56:00.000Z'
+author: Decebal D.
+tags: [ai-agents, engineering, testing, code-review]
+slug: 2026-12-19-why-i-still-read-ai-generated-code
+coverImage: /images/room-407.jpg
+---
+
+I’m quite happy to look up the syntax for a Rust trait bound. I’m less comfortable with the idea that I could read a test called `retries_booking_after_timeout`, see it pass and think we’d covered the case.
+
+Which side of the database commit did the timeout happen on?
+
+That’s where I ended up after reading Flavio Copes’ [AI is eroding my coding skills, and I don’t care](https://flaviocopes.com/ai-eroding-coding-skills/). Flavio’s JavaScript has got rusty. In return he’s shipping desktop apps in languages he couldn’t write by hand. I’d take that trade.
+
+The part I kept coming back to was that he doesn’t read the code. He still debugs. He gives the agent a way to reproduce the problem, right down to a virtual machine where it can operate the app itself. I like that approach a lot.
+
+I still want to read the few lines that decide what counts as a successful reproduction.
+
+## Two keys for room 407
+
+![Two silver hotel keys in separate ivory sleeves, both marked 407.](/images/room-407.jpg)
+
+Imagine you run a small hotel. A guest books room 407 for Friday. The site spins for a bit, then shows a confirmation. As far as the guest is concerned, the booking worked.
+
+Here’s a perfectly reasonable test for the retry code. Make the first call to the reservation service time out. Have the second return a booking reference. Check that the guest sees that reference and the service received two calls.
+
+I’d keep that test. It tells me the client retries.
+
+Now put the failure a little later. The reservation service saves the booking. On the way back to the browser, the connection drops. The client waits, gives up and sends the request again.
+
+If the service accepts both requests as new bookings, reception has two reservations. If it enforces availability, the guest might get “room unavailable” instead. They’re the person who took the last room.
+
+That second outcome is my favourite version of this exercise. You can show me a database with exactly one reservation and still have a guest who thinks they need to book somewhere else.
+
+## Where I start reading
+
+With Claude Code or Codex, I can ask for a plan, an implementation, tests and a review. If I describe the problem as “retry when the service times out”, every one of those steps can agree with me. I’ve already made the mistake in the first sentence.
+
+I’d start the next review by finding where the booking request gets its identity. Suppose the service uses a key to recognise a repeated request. Does the client generate that key when the guest presses Book, or inside the function that runs on every attempt?
+
+Move the same line of code across that boundary and you can change what reception sees on Friday. The test with the mocked timeout stays green either way.
+
+Then I’d follow the key into storage. Can the service commit the booking and crash before it records which request created it? If so, reusing the key on the client only solves half the problem.
+
+For this example I’d store the request key with the reservation, enforce uniqueness within the customer’s account and return the original reference when the same request comes back. I’d also check what happens if someone reuses the key with different dates. Silently returning Friday’s confirmation for a Saturday booking would be a fairly poor fix.
+
+## How I’d practise this with a team
+
+Give a colleague the passing test and the change. Let them use whichever coding agent they normally use. Before running anything, ask them to write down what the guest will see and what reception will find if the first response disappears after the commit.
+
+Then run it. Let the real test database commit, drop the reply and retry. Compare the reference on screen with the one saved on the first attempt. Now change the code to generate a fresh key on each attempt and see whether the test catches it.
+
+I’d be interested in the person who initially got it wrong and then knew exactly which observation changed their mind. That’s useful information in a review. A polished explanation written after seeing the result is much harder to learn from.
+
+I keep the small units of work in the repository with Chronis. For this change I’d put the failure point and the expected result in the task before handing it to an agent. In the pull request I’d want the guest’s confirmation alongside the matching test database record, with synthetic guest data. The next person can run the same experiment without digging through my chat history.
+
+Flavio [revisited the question for beginners](https://flaviocopes.com/ai-eroding-skills-beginners/). He makes a fair point about the years of practice behind his ability to skip steps today. My concern extends to those of us who’ve already had that practice.
+
+If the agent writes the change, picks the failure to simulate and explains why the test passed, when did I last have to predict what the system would do?
+
+That’s the bit I want to keep doing. I can always look up the trait bound.
