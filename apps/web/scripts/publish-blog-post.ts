@@ -11,7 +11,7 @@
  *
  * Usage: bun run publish-post --slug=my-blog-post
  *
- * The recurring/automated equivalent is publish-due-posts.ts (Fly cron), which
+ * The batch equivalent is publish-due-posts.ts, which
  * scans for due+unsent posts. Both share apps/web/scripts/lib/publish-core.ts.
  */
 

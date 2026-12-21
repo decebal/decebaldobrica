@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Decebal Dobrica - Blog</title>
+    <description>Thoughts, stories and ideas about technology, development and more.</description>
+    <link>https://decebaldobrica.com/blog</link>
+    <atom:link href="https://decebaldobrica.com/rss.xml" rel="self" type="application/rss+xml" />
+    <language>en-us</language>
+    <lastBuildDate>Mon, 21 Dec 2026 01:25:48 GMT</lastBuildDate>
+    <ttl>60</ttl>
+
+
+    <item>
+      <title><![CDATA[What I still want to be good at after a year with Claude Code and Codex]]></title>
+      <description><![CDATA[Two Rust tools, two unreadable directories and opposite decisions. What I still practise when I plan and review work with Claude Code and Codex.]]></description>
+      <link>https://decebaldobrica.com/blog/2026-12-19-why-i-still-read-ai-generated-code</link>
+      <guid isPermaLink="true">https://decebaldobrica.com/blog/2026-12-19-why-i-still-read-ai-generated-code</guid>
+      <pubDate>Sat, 19 Dec 2026 22:56:00 GMT</pubDate>
+      <author>Decebal D.</author>
+      <category>ai-agents</category>
+      <category>rust</category>
+      <category>claude-code</category>
+      <category>codex</category>
+      <category>engineering</category>
+    </item>
+
+    <item>
+      <title><![CDATA[Rust & AI Weekly #24: test the lifetime you depend on]]></title>
+      <description><![CDATA[Tarpaulin separates a fork race from its latest release, process-wrap adds suspended-child control, and allocator and rate-limit choices need workload-specific tests.]]></description>
+      <link>https://decebaldobrica.com/blog/2026-12-14-rust-ai-weekly-24</link>
+      <guid isPermaLink="true">https://decebaldobrica.com/blog/2026-12-14-rust-ai-weekly-24</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+      <author>Decebal D.</author>
+      <category>rust</category>
+      <category>ai</category>
+      <category>testing</category>
+      <category>observability</category>
+      <category>newsletter</category>
+    </item>
+
+    <item>
+      <title><![CDATA[Rust & AI Weekly #22: a score still needs a reviewer]]></title>
+      <description><![CDATA[The Rust Foundation tests malicious-crate screening, Rust 1.100.1 repairs Iterator inference, Roto fixes host interop, iOverlay repairs hole assignment, and ntpd-rs prepares its Statime migration.]]></description>
+      <link>https://decebaldobrica.com/blog/2026-11-30-rust-ai-weekly-22</link>
+      <guid isPermaLink="true">https://decebaldobrica.com/blog/2026-11-30-rust-ai-weekly-22</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate>
+      <author>Decebal D.</author>
+      <category>rust</category>
+      <category>ai</category>
+      <category>security</category>
+      <category>developer-tools</category>
+      <category>newsletter</category>
+    </item>
+  </channel>
+</rss>

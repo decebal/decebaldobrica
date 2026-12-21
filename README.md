@@ -193,6 +193,7 @@ Auto-posting • Content Distribution • Engagement Tracking
 
 ## 📖 Documentation
 
+- [publish-bot](./tooling/publish-bot/README.md): hourly local job that emails subscribers and posts to LinkedIn and X for each new post in the live feed.
 - [Wolven Tech inbound mail recovery](./docs/runbooks/wolventech-mail-recovery.md): forwarding checks, safe replay and release requirements.
 - [Inbound mail screening design](./docs/plans/2026-10-07-inbound-mail-screening-design.md): spam/phishing checks and recoverable quarantine.
 - [Wolven Tech recovery evidence](./docs/reports/2026-10-07-wolventech-mail-recovery.md): production repair, recovered delivery receipts and remaining routing decisions.

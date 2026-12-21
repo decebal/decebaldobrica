@@ -4,7 +4,8 @@
  * Newsletter autopilot — publish every DUE, NOT-YET-SENT blog post.
  *
  * This is the unattended equivalent of publish-blog-post.ts, designed to run on
- * a recurring schedule (Fly cron / supercronic). On each tick it:
+ * a schedule. Unattended announcements now come from tooling/publish-bot, which
+ * reads the live feed instead of content/blog. On each run it:
  *
  *   1. Loads every post under content/blog.
  *   2. Keeps the ones that are published AND dated in the window
