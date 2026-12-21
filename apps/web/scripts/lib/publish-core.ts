@@ -3,7 +3,7 @@
  *
  * Used by both publish entrypoints:
  *  - `publish-blog-post.ts`  → manual, one slug at a time (the human flow).
- *  - `publish-due-posts.ts`  → autopilot, scans for due+unsent posts (Fly cron).
+ *  - `publish-due-posts.ts`  → autopilot, scans for due+unsent posts in content/blog.
  *
  * Keeping the load → build → send → social logic here means the two entrypoints
  * can never drift, and the localhost guard (assertProductionBaseUrl) protects
@@ -45,7 +45,7 @@ export interface BlogPost {
  *    address, never to the resolved subscriber list.
  *
  * With neither flag the real (unguarded) send path runs — that is the mode the
- * human uses for a real publish, and the mode the Fly cron uses on schedule.
+ * human uses for a real publish, and the mode publish-due-posts.ts uses.
  */
 export interface SendGuard {
   dryRun: boolean

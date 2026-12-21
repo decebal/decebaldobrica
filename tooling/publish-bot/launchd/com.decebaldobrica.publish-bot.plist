@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: `publish-bot install` fills in the binary and home placeholders and
+     writes the result to ~/Library/LaunchAgents. launchd does not expand ~ or $HOME. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.decebaldobrica.publish-bot</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@BIN@</string>
+    <string>run</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>3600</integer>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>@HOME@/Library/Logs/publish-bot.log</string>
+  <key>StandardErrorPath</key>
+  <string>@HOME@/Library/Logs/publish-bot.log</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

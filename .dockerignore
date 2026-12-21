@@ -1,6 +1,5 @@
-# Docker build-context hygiene for deploy/newsletter-cron/Dockerfile.
-# The build context is the repo root; keep apps/web/content (the posts) but drop
-# everything heavy, generated, or secret.
+# Docker build-context hygiene for images built from the repo root (apps/wolventech).
+# Drop everything heavy, generated, or secret from the build context.
 
 **/node_modules
 .git

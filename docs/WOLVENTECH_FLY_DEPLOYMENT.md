@@ -19,6 +19,32 @@ curl -fsS https://wolventech-web.fly.dev/api/healthz
 flyctl checks list --app wolventech-web
 ```
 
+## Scaling
+
+`fly.toml` keeps no Machine running (`min_machines_running = 0`) and suspends an
+idle Machine (`auto_stop_machines = "suspend"`). The Fly proxy starts it on the
+next request, including Resend's inbound webhook, and holds that request until
+the app answers. A suspended Machine resumes from a memory snapshot, which is
+faster than a cold boot from `stop`.
+
+The pages are static; only the booking flow (`/contact` server action,
+`/api/availability`, `/api/geo-pricing`) and the inbound webhook need a server,
+so nothing justifies an always-on Machine. At a continuously started
+shared-cpu-1x 512MB, that Machine cost $3.62/month
+(<https://fly.io/docs/about/pricing/>); suspended, the app pays for its root
+filesystem and the seconds it is awake.
+
+Measure the first-request cost after each deploy, once the Machine has
+suspended (`flyctl machines list --app wolventech-web` shows `suspended`):
+
+```bash
+curl -s -o /dev/null -w '%{http_code} ttfb=%{time_starttransfer}\n' \
+  -X POST -H 'content-type: application/json' -d '{}' \
+  https://wolventech.com/api/availability
+```
+
+Warm reference on 2026-12-19: 200, 0.33–0.38 s TTFB from London to `iad`.
+
 ## Runtime configuration
 
 Public build configuration:
